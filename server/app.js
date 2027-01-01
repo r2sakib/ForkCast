@@ -4,6 +4,7 @@
 const express = require("express");
 const cors = require("cors");
 const { errorHandler, notFound } = require("./middleware/errors");
+const authRouter = require("./routes/auth");
 
 const app = express();
 
@@ -22,6 +23,8 @@ app.use((req, res, next) => {
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
+
+app.use("/api/auth", authRouter); // Member 2
 
 // Must stay LAST: no route matched -> 404, something threw -> error JSON
 app.use(notFound);
